@@ -23,8 +23,13 @@ class ReportBuilder:
         sizes = [summary.by_severity.get(s, 0) for s in Severity]
         colors = ["#7f0000", "#d7301f", "#fc8d59", "#fdcc8a", "#cccccc"]
         fig, ax = plt.subplots(figsize=(5, 5))
-        ax.pie(sizes, labels=labels, autopct='%1.0f', startangle=140, colors=colors)
-        ax.axis('equal')
+        total = sum(sizes)
+        if total <= 0:
+            ax.text(0.5, 0.5, "No findings", ha='center', va='center', fontsize=14)
+            ax.axis('off')
+        else:
+            ax.pie(sizes, labels=labels, autopct='%1.0f', startangle=140, colors=colors)
+            ax.axis('equal')
         out_path = os.path.join(out_dir, "severity_pie.png")
         plt.tight_layout()
         fig.savefig(out_path)
@@ -37,9 +42,13 @@ class ReportBuilder:
         sizes = [summary.by_category.get(c, 0) for c in Category]
         colors = ["#377eb8", "#4daf4a", "#984ea3", "#ff7f00"]
         fig, ax = plt.subplots(figsize=(6, 4))
-        ax.bar(labels, sizes, color=colors)
-        ax.set_ylabel("Count")
-        ax.set_title("Findings by Category")
+        if sum(sizes) <= 0:
+            ax.text(0.5, 0.5, "No findings", ha='center', va='center', fontsize=14)
+            ax.axis('off')
+        else:
+            ax.bar(labels, sizes, color=colors)
+            ax.set_ylabel("Count")
+            ax.set_title("Findings by Category")
         out_path = os.path.join(out_dir, "category_bar.png")
         plt.tight_layout()
         fig.savefig(out_path)
