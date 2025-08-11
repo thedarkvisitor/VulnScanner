@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun>
+  <host>
+    <status state="up" reason="syn-ack" />
+    <address addr="192.168.1.10" addrtype="ipv4" />
+    <ports>
+      <port protocol="tcp" portid="80">
+        <state state="open" />
+        <service name="http" />
+        <script id="http-title" output="Welcome to Example" />
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" />
+        <service name="microsoft-ds" />
+      </port>
+    </ports>
+  </host>
+</nmaprun>
