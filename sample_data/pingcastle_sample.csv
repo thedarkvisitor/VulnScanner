@@ -1,0 +1,3 @@
+"Title","Description","RiskLevel","ComputerName"
+"Unconstrained Delegation","A computer account is trusted for delegation.","High","DC1.example.local"
+"Kerberoasting","Service accounts with weak encryption.","Medium","APP1.example.local"
